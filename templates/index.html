@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-Ray Enhancement Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e, #0891b2);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  header p {
+    font-weight: 400;
+    opacity: 0.9;
+    font-size: 0.95rem;
+  }
+  .container {
+    max-width: 900px;
+    margin: -30px auto 40px auto;
+    padding: 0 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+  .upload-box {
+    border: 2px dashed #0891b2;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #f0fdfa;
+    transition: 0.2s;
+  }
+  .upload-box:hover {
+    background: #e6fffa;
+  }
+  input[type="file"] {
+    margin: 15px 0;
+    font-size: 0.9rem;
+  }
+  button {
+    background: #0f766e;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Poppins', sans-serif;
+  }
+  button:hover {
+    background: #0891b2;
+  }
+  .results h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0f766e;
+    font-weight: 600;
+  }
+  .image-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .image-card {
+    flex: 1;
+    min-width: 260px;
+    max-width: 380px;
+    text-align: center;
+  }
+  .image-card p {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #374151;
+  }
+  .image-card img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  .badge {
+    display: inline-block;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #9ca3af;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🩻 Chest X-Ray Enhancement Tool</h1>
+  <p>Upload a low-quality X-ray image and get an AI-enhanced version instantly</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <form method="POST" action="/enhance" enctype="multipart/form-data">
+      <div class="upload-box">
+        <p style="font-weight:600; margin-bottom: 10px;">Upload your X-ray image</p>
+        <input type="file" name="file" accept="image/*" required>
+        <br>
+        <button type="submit">✨ Enhance Image</button>
+      </div>
+    </form>
+  </div>
+
+  {% if input_image %}
+  <div class="card results">
+    <h2>Enhancement Results</h2>
+    <div class="image-grid">
+      <div class="image-card">
+        <span class="badge">ORIGINAL</span>
+        <img src="/{{ input_image }}">
+      </div>
+      <div class="image-card">
+        <span class="badge">ENHANCED</span>
+        <img src="/{{ output_image }}">
+        <br><br>
+        <a href="/{{ output_image }}" download>
+          <button type="button">⬇ Download Enhanced Image</button>
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<footer>
+  Built with U-Net Deep Learning · Mini Project
+</footer>
+
+</body>
+</html>
